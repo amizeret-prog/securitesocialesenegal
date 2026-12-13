@@ -115,7 +115,7 @@ def theme_pages():
         main += '<div class="conteneur page-simple"><div class="cartes">%s</div>' % cartes
         if o_html:
             main += "<h2>Les calculateurs de ce thème</h2><div class=\"cartes\">%s</div>" % o_html
-        main += alertes("theme-" + slug) + "</div>"
+        main += yoon_aside(chemin) + (kj_aside(chemin) if slug in ("accidents-du-travail", "cotisations-et-declarations") else "") + alertes("theme-" + slug) + "</div>"
         page(chemin, nom + " : fiches pratiques à jour du Code de la sécurité sociale 2026", intro, main, jsonld=[fil_jsonld([(chemin, nom)])])
         INDEX.append({"t": nom, "u": chemin, "y": "theme", "l": "Thème", "k": intro, "r": intro})
         sm(chemin, "0.6")
@@ -129,7 +129,7 @@ def fiches_index():
         blocs += '<h2 id="%s">%s</h2><p>%s</p><div class="voir">%s</div>' % (slug, nom, e(intro), "".join(carte_fiche(f) for f in fs))
     main = bandeau([(chemin, "Fiches")], "Toutes les fiches pratiques", etiquette("%d fiches" % len(FICHES), "livre") + etiquette("Sourcées au Journal officiel", "ok"),
                    "Chaque fiche part du texte publié au Journal officiel n° 7932 et renvoie, pour chaque règle, à l'article du Code.")
-    main += '<div class="conteneur page-simple"><div class="prose">%s</div></div>' % blocs
+    main += '<div class="conteneur page-simple">%s<div class="prose">%s</div>%s</div>' % (yoon_bande(chemin), blocs, yoon_aside(chemin))
     page(chemin, "Fiches pratiques sécurité sociale Sénégal : cotisations, accidents du travail, retraite, IPM", "Toutes les fiches pratiques sur le Code de la sécurité sociale 2026 au Sénégal, classées par thème.", main)
     sm(chemin, "0.8")
 
@@ -175,7 +175,7 @@ def code_pages():
     main += '<div class="conteneur page-simple"><form class="cherche cherche-code" action="/recherche/" method="get" role="search"><label for="q-code">Aller à un article ou chercher un mot</label><div class="cherche-ligne"><input id="q-code" name="q" type="search" placeholder="Ex. : article 90, contrainte, réversion"><button type="submit">Chercher</button></div></form>'
     main += '<p class="encart">Texte reproduit d\'après le Journal officiel n° 7932 du 18 septembre 2026 (numéro spécial, pages 1675 à 1719), extrait et relu par nos soins. Seule la version publiée au Journal officiel fait foi. Les intitulés des titres sont abrégés pour la lecture.</p>'
     main += '<div class="cartes">%s</div>' % liste
-    main += alertes("code") + "</div>"
+    main += yoon_aside(racine) + alertes("code") + "</div>"
     page(racine, "Code de la sécurité sociale du Sénégal 2026 : texte intégral article par article", "Texte intégral de la loi n° 2026-19 du 3 septembre 2026 portant Code de la sécurité sociale du Sénégal, 326 articles, avec liens vers les fiches pratiques.", main,
          jsonld=[{"@context": "https://schema.org", "@type": "Legislation", "name": "Code de la sécurité sociale", "legislationIdentifier": "Loi n° 2026-19", "legislationDate": "2026-09-03", "legislationJurisdiction": "SN", "inLanguage": "fr"}])
     sm(racine, "0.9")
@@ -190,7 +190,7 @@ def code_pages():
         sommaire = "".join('<li><a href="#article-%d"><b>%d</b> %s</a></li>' % (n, n, e(ARTICLES[n]["titre"])) for n in range(p[3], p[4] + 1))
         fil = [(racine, "Le Code"), (chemin, e(p[1]))]
         main = bandeau(fil, e(p[2]), etiquette("Articles %d à %d" % (p[3], p[4]), "art") + etiquette("Texte du JO n° 7932", "ok"), e(p[5]))
-        main += '<div class="conteneur grille-fiche"><article class="article code-texte">%s%s%s<p class="avertissement">Texte reproduit d\'après le Journal officiel n° 7932 du 18 septembre 2026. Seule la version publiée fait foi. Une coquille ? <a href="/poser-une-question/?depuis=code-%s">Signalez-la</a>.</p></article>' % (nav, arts, nav, p[0])
+        main += '<div class="conteneur grille-fiche"><article class="article code-texte">%s%s%s%s<p class="avertissement">Texte reproduit d\'après le Journal officiel n° 7932 du 18 septembre 2026. Seule la version publiée fait foi. Une coquille ? <a href="/poser-une-question/?depuis=code-%s">Signalez-la</a>.</p>%s</article>' % (yoon_bande(chemin, "Employeur : ces règles s'appliquent à vos salariés"), nav, arts, nav, p[0], yoon_aside(chemin))
         main += '<aside class="cote"><div class="cote-colle"><nav class="sommaire sommaire-code" aria-label="Articles"><b>Articles de cette partie</b><ol>%s</ol></nav></div></aside></div>' % sommaire
         page(chemin, "Code de la sécurité sociale Sénégal, %s (art. %d à %d)" % (p[1], p[3], p[4]), "Texte intégral des articles %d à %d du Code de la sécurité sociale du Sénégal (loi n° 2026-19) : %s" % (p[3], p[4], p[5]), main,
              jsonld=[fil_jsonld(fil)])
@@ -296,7 +296,7 @@ def outils_pages():
     cartes = "".join('<a class="carte carte-outil" href="%s%s/"><span class="rond">%s</span><strong>%s</strong><span>%s</span><span class="plus">Calculer</span></a>' % (racine, o["slug"], ICONES.get(o["icone"], ICONES["calc"]), e(o["court"]), e(o["desc"][:150] + "…")) for o in OUTILS)
     main = bandeau([(racine, "Calculateurs")], "Calculateurs de la sécurité sociale", etiquette("%d calculateurs gratuits" % len(OUTILS), "ok") + etiquette("Aucune donnée enregistrée", "ok"),
                    "Cotisations, majorations, échéances, délais d'accident du travail, indemnités journalières, allocations familiales, retraite et réversion : chaque calcul cite l'article qu'il applique.")
-    main += '<div class="conteneur page-simple"><div class="cartes">%s</div>%s</div>' % (cartes, alertes("outils"))
+    main += '<div class="conteneur page-simple"><div class="cartes">%s</div>%s%s</div>' % (cartes, yoon_aside(racine), alertes("outils"))
     page(racine, "Calculateurs sécurité sociale Sénégal : cotisations, accident du travail, retraite", "Calculateurs gratuits à jour du Code de la sécurité sociale 2026 : cotisations IPRES CSS IPM, majorations, indemnités journalières, retraite, réversion.", main)
     sm(racine, "0.8")
     for o in OUTILS:
@@ -308,7 +308,7 @@ def outils_pages():
         fiche = PAR_SLUG[o["fiche"]]
         main = bandeau(fil, e(o["h1"]), etiquette("Gratuit, aucune donnée enregistrée", "ok"), e(o["chapo"]))
         main += '<div class="conteneur page-simple">' + form
-        main += (yoon_aside(chemin) if o["calc"] in ("cotisations", "majorations", "echeances", "delaisat", "ijat") else kj_aside(chemin))
+        main += (yoon_aside(chemin) if o["calc"] in ("cotisations", "majorations", "echeances", "delaisat", "ijat") else kj_aside(chemin) + yoon_aside(chemin))
         main += '<div class="prose"><h2>Ce qu\'il faut savoir</h2>%s<p><a class="lien-fleche" href="/fiches/%s/">Lire la fiche complète : %s %s</a></p><p class="avertissement">Base juridique : %s Estimation indicative, à jour au %s.</p></div>' % (autoliens(o["savoir"]), fiche["slug"], e(fiche["court"]), ICONES["fleche"], autoliens(e(o["base"])), MAJ)
         main += "<h2>Les autres calculateurs</h2><div class=\"cartes\">%s</div></div>" % autres
         jsonld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": o["h1"], "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "XOF"}, "description": o["desc"]}, fil_jsonld(fil)]
@@ -322,7 +322,7 @@ def quiz_pages():
     racine = "/quiz/"
     cartes = "".join('<a class="carte" href="%s%s/"><span class="rond">%s</span><strong>%s</strong><span>%s</span><span class="plus">Jouer</span></a>' % (racine, q["slug"], ICONES["question"], e(q["h1"]), "%d questions. %s" % (len(q["q"]), e(q["chapo"]))) for q in QUIZ)
     main = bandeau([(racine, "Quiz")], "Quiz sur la sécurité sociale", etiquette("%d quiz" % len(QUIZ), "livre") + etiquette("Réponses expliquées", "ok"), "Testez vos connaissances et celles de vos équipes. Chaque réponse cite l'article du Code et renvoie à la fiche.")
-    main += '<div class="conteneur page-simple"><div class="cartes">%s</div></div>' % cartes
+    main += '<div class="conteneur page-simple"><div class="cartes">%s</div>%s</div>' % (cartes, yoon_aside(racine))
     page(racine, "Quiz sécurité sociale Sénégal : Code 2026, accident du travail, obligations de l'employeur", "Quiz gratuits sur le Code de la sécurité sociale 2026 au Sénégal, réponses expliquées.", main)
     sm(racine, "0.6")
     for q in QUIZ:
@@ -334,7 +334,7 @@ def quiz_pages():
                 bonne, i, e(question), "".join('<li><button type="button">%s</button></li>' % e(c) for c in choix), e(choix[bonne]), autoliens(e(expl)), fiche)
         main = bandeau(fil, e(q["h1"]), etiquette("%d questions" % len(q["q"]), "livre") + etiquette("Réponses expliquées"), e(q["chapo"]))
         main += '<div class="conteneur page-simple"><div class="prose"><div data-quiz><div class="quiz-prog"><div class="rail"><i></i></div><p class="score" aria-live="polite"></p></div>%s</div>' % qs
-        main += kj_aside(chemin) + alertes("quiz-" + q["slug"]) + partage(q["h1"], chemin, "quiz-" + q["slug"]) + "</div></div>"
+        main += yoon_aside(chemin) + kj_aside(chemin) + alertes("quiz-" + q["slug"]) + partage(q["h1"], chemin, "quiz-" + q["slug"]) + "</div></div>"
         page(chemin, q["h1"], q["desc"], main, jsonld=[fil_jsonld(fil)])
         sm(chemin, "0.6")
         INDEX.append({"t": q["h1"], "u": chemin, "y": "quiz", "l": "Quiz", "k": q["desc"], "r": q["chapo"]})
