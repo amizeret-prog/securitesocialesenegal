@@ -222,6 +222,30 @@
       }).observe(res, { childList: true, subtree: true, characterData: true });
     });
 
+    /* Lettres disciplinaires : la lettre seule, prête à imprimer */
+    document.querySelectorAll("form[data-lettre]").forEach(function (form) {
+      var res = form.querySelector(".resultat"); if (!res) return;
+      var pose = false;
+      new MutationObserver(function () {
+        if (pose || !res.querySelector(".lettre-feuille")) return;
+        pose = true;
+        var bloc = formulaire({
+          outil: "lettre-disciplinaire", profil: "rh",
+          sur: "Gratuit", titre: "Recevez la lettre prête à imprimer",
+          sous: "La lettre seule, mise en page sur une feuille A4, sans aucune publicité. Le contenu de la lettre n'est jamais transmis : seules vos coordonnées le sont.",
+          bouton: "Imprimer ma lettre",
+          details: function () { return { lettre: (form.elements.type || {}).value || "" }; },
+          merci: function (v) { return "C'est prêt, " + esc(v.prenom) + ". Choisissez « Enregistrer en PDF » ou imprimez. <a href=\"#\" data-gx-reimprimer>Rouvrir la lettre</a><br><br><strong>La prochaine fois, sans tout ressaisir :</strong> Yoon RH garde la procédure dans le dossier du salarié et vous alerte sur les délais légaux, comme celui de l'entretien préalable. Gratuit jusqu'à 5 salariés, essai complet de 30 jours : <a href=\"https://yoonrh.com/gestion?espace=reel&src=ddts&utm_source=droitdutravailsenegal&utm_medium=site&utm_campaign=lettre-merci\" rel=\"noopener\" target=\"_blank\">ouvrir mon espace Yoon RH</a>."; },
+          apres: function () {
+            function faire() { var f = res.querySelector(".lettre-feuille"); if (f) imprimer(f.outerHTML); }
+            faire();
+            bloc.addEventListener("click", function (ev) { if (ev.target.closest("[data-gx-reimprimer]")) { ev.preventDefault(); faire(); } });
+          }
+        });
+        form.parentNode.insertBefore(bloc, form.nextSibling);
+      }).observe(res, { childList: true, subtree: true });
+    });
+
     /* Quiz classiques : attestation à la fin */
     document.querySelectorAll("[data-quiz]").forEach(function (quiz) {
       var aff = quiz.querySelector(".score"); if (!aff) return;
