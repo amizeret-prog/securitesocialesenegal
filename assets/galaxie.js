@@ -74,6 +74,8 @@
     ".gx-erreur{grid-column:1/-1;margin:0;color:#B42318;font-weight:700;font-size:.9rem}" +
     ".gx-ok{margin:0;font-weight:700;color:var(--gx-accent,#0E6B4F)}" +
     ".gx-ok a{font-weight:800}" +
+    ".gx-suite{display:block;margin-top:12px;padding:12px 14px;border-radius:10px;background:#FFFBD6;border:1px solid #F2E27A;font-weight:500;color:#1D1B04;line-height:1.5}" +
+    ".gx-suite strong{font-weight:800}.gx-suite a{display:inline-block;margin-top:6px}" +
     ".gx-pro{display:none}.gx[data-pro] .gx-pro{display:flex}" +
     ".gx label{margin:0;width:auto;max-width:100%;box-sizing:border-box}.gx input,.gx select{box-sizing:border-box;width:100%}" +
     ".gx input[type=checkbox],.gx input[type=radio]{width:auto!important;min-width:0;margin:0;flex:none;padding:0;height:auto}" +
@@ -135,6 +137,7 @@
           ecrire("gx_contact", v);
           var fin = document.createElement("p"); fin.className = "gx-ok";
           fin.innerHTML = o.merci ? o.merci(v) : "C'est noté, merci " + esc(v.prenom) + ".";
+          if (!/yoonrh\.com|keur-jang\.com/.test(fin.innerHTML)) fin.innerHTML += suite(v, o.outil);
           f.replaceWith(fin);
           if (o.apres) o.apres(v);
         })
@@ -152,6 +155,23 @@
     var fini = function () { document.body.classList.remove("gx-imprime"); window.removeEventListener("afterprint", fini); };
     window.addEventListener("afterprint", fini);
     setTimeout(function () { window.print(); setTimeout(fini, 1500); }, 60);
+  }
+  /* Après chaque contact capté : l'offre qui correspond au profil déclaré (employeur : Yoon RH ; salarié : Keur Jàng). */
+  var SRC = { droitdutravailsenegal: "ddts", securitesociale: "ssn", "keur-jang": "kj", yoonrh: "yoon" };
+  function prixYoon(n) { n = Math.max(10, Math.ceil(n)); return 10000 + (Math.min(n, 100) - 10) * 1000 + Math.max(0, n - 100) * 800; }
+  function milliers(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function suite(v, outil) {
+    if (SITE === "yoonrh") return "";
+    var q = "src=" + SRC[SITE] + "&utm_source=" + (SITE === "securitesociale" ? "securitesocialesenegal" : SITE) + "&utm_medium=site&utm_campaign=merci-" + encodeURIComponent(outil || "contact");
+    if (v.profil === "rh" || v.profil === "dirigeant") {
+      var n = parseInt(String(v.effectif || "").replace(/\D/g, ""), 10), prix = "";
+      if (n > 0) prix = n <= 5 ? " Avec " + n + " salarié" + (n > 1 ? "s" : "") + ", Yoon RH reste gratuit à vie." : " Pour " + n + " salariés, l'offre complète coûte " + milliers(prixYoon(n)) + " FCFA par mois après l'essai.";
+      return '<span class="gx-suite"><strong>Vos salariés, au quotidien :</strong> Yoon RH tient vos dossiers à jour et vous alerte avant chaque échéance du Code, article à l\'appui. Essai complet de 30 jours, sans carte.' + esc(prix) +
+        ' <a href="https://yoonrh.com/gestion?espace=reel&' + q + '" rel="noopener" target="_blank">Ouvrir mon espace Yoon RH</a></span>';
+    }
+    return SITE === "droitdutravailsenegal"
+      ? '<span class="gx-suite"><strong>Envie d\'en faire votre métier ?</strong> La certification Code du travail 2026 de Keur Jàng atteste votre maîtrise du nouveau Code, en ligne et à votre rythme (75 000 FCFA). <a href="https://keur-jang.com/certification-code-du-travail-2026.html?' + q + '" rel="noopener" target="_blank">Voir la certification</a></span>'
+      : '<span class="gx-suite"><strong>Pour aller plus loin :</strong> les formations à distance de Keur Jàng, dès 15 000 FCFA, en FCFA et en direct. <a href="https://keur-jang.com/?' + q + '" rel="noopener" target="_blank">Voir les formations</a></span>';
   }
   function aujourdhui() { return new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); }
   function pied(v) {

@@ -9,7 +9,7 @@ MAJ = "13 décembre 2026"
 MAJ_ISO = "2026-12-13"
 WA_GROUPE = "https://chat.whatsapp.com/H7GpmYaBnXi3at58sfj9HP"
 SORTIE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "2026-12-13c"
+V = "2026-12-13d"
 SRC = "securitesocialesenegal"
 
 def e(s):
