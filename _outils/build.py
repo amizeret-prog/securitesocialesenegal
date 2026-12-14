@@ -46,7 +46,15 @@ def sm(chemin, prio="0.7"):
 
 # ----------------------------------------------------------------- fiches
 STATUT_SRC = {"jo": ("ok", "Texte du Journal officiel n° 7932, lu article par article"),
+              "jo_ct": ("ok", "Texte du Journal officiel n° 7931, lu article par article"),
               "secondaire": ("attente", "Source secondaire, à confirmer sur le texte officiel")}
+
+
+def statut_src(t, s):
+    """Le Code du travail est publié au JO n° 7931, le Code de la sécurité sociale au JO n° 7932."""
+    if s == "jo" and "Code du travail" in t:
+        return "jo_ct"
+    return s
 
 
 def carte_fiche(f):
@@ -63,7 +71,7 @@ def fiche_page(f):
     etq += etiquette("Mis à jour le " + MAJ, "cal") + etiquette("%d min de lecture" % minutes, "livre")
     fil = [("/themes/%s/" % f["theme"], THEME_NOM[f["theme"]]), (chemin, e(f["court"]))]
     faq = "".join("<details><summary>%s</summary><p>%s</p></details>" % (e(q), autoliens(e(r))) for q, r in f["faq"])
-    sources = "".join('<li><span>%s</span><span class="etiquette etiquette-%s">%s</span></li>' % (e(t), STATUT_SRC[s][0], STATUT_SRC[s][1]) for t, s in f["sources"])
+    sources = "".join('<li><span>%s</span><span class="etiquette etiquette-%s">%s</span></li>' % (e(t), STATUT_SRC[statut_src(t, s)][0], STATUT_SRC[statut_src(t, s)][1]) for t, s in f["sources"])
     voir = "".join(carte_fiche(PAR_SLUG[v]) for v in f["voir"] if v in PAR_SLUG)
     outil = OUTIL_SLUG.get(f.get("outil"))
     outil_bloc = ('<div class="outil-lien"><p>%s %s</p><a class="bouton" href="/outils/%s/">Ouvrir le calculateur</a></div>' % (ICONES["calc"], e(outil["h1"]), outil["slug"])) if outil else ""
@@ -207,7 +215,8 @@ def code_pages():
 TEXTES = [
  ("Cotisations et recouvrement", [
   (74, "Arrêté", "Taux maximaux et minimaux par catégorie de risque ; taux accidents du travail par secteur ; assiettes forfaitaires"),
-  (75, "Arrêté", "Répartition employeur et salarié des cotisations vieillesse, invalidité, survivants et soins"),
+  (75, "Arrêté", "Répartition employeur et salarié des cotisations non fixée par le Code, notamment soins médicaux (la retraite est déjà répartie à 60 % et 40 % par les art. 212 et 245)"),
+  (19, "Décret", "Composition du conseil d'administration des institutions d'assurance maladie obligatoire (IPM)"),
   (91, "Arrêté", "Plafonds de cotisation, notamment pour les salariés à plusieurs employeurs"),
   (87, "Décret", "Seuils et modalités des mécanismes simplifiés pour les très petites entreprises"),
   (94, "Décret", "Prestations des travailleurs occasionnels"),
@@ -246,6 +255,8 @@ TEXTES = [
   (223, "Décret", "Attribution et montant de la pension d'invalidité"),
   (225, "Décret", "Majoration pour tierce personne de la pension d'invalidité"),
   (227, "Décret", "Attribution et niveau de la pension de réversion"),
+  (229, "Décret", "Aménagement des âges d'ouverture de la pension de veuve"),
+  (232, "Décret", "Aménagement des âges d'ouverture de la pension de veuf"),
   (230, "Décret", "Calcul des pensions de veuve, de veuf et d'orphelin"),
   (238, "Décret", "Réduction proportionnelle des pensions de survivants"),
   (249, "Décret", "Allocation unique complémentaire"),
@@ -255,6 +266,8 @@ TEXTES = [
   (254, "Décret", "Prestations du régime des travailleurs indépendants"),
   (258, "Décret", "Affiliation et immatriculation des indépendants"),
   (257, "Décret", "Affiliation volontaire des Sénégalais de l'extérieur à la retraite"),
+  (267, "Décret", "Seuils et gestion des mécanismes simplifiés de soins des très petites entreprises"),
+  (284, "Décret", "Conditions d'admission à l'assistance médicale"),
   (268, "Décret", "Mise en œuvre de l'assurance maladie obligatoire des salariés"),
   (270, "Arrêté", "Institution interentreprises des travailleurs non permanents"),
   (271, "Décret", "Délai de stage de l'assurance maladie"),
@@ -344,14 +357,14 @@ def quiz_pages():
 NOUVEAUTES = [
  ("Un Code unique pour toute la sécurité sociale", "La loi n° 2026-19 remplace la loi n° 73-37 du 31 juillet 1973 portant Code de la sécurité sociale et la loi n° 75-50 du 3 avril 1975 relative aux institutions de prévoyance sociale (art. 326). Elle réunit en 326 articles accidents du travail, prestations familiales, retraite, invalidité, survivants et assurance maladie.", "institutions-prevoyance-sociale-gouvernance"),
  ("L'assurance maladie obligatoire pour tout employeur", "L'affiliation des salariés à une institution d'assurance maladie est obligatoire quel que soit l'effectif ; à défaut, l'employeur paie tous les frais médicaux du salarié et de sa famille (art. 268). Une institution interentreprises couvre les non permanents (art. 270).", "ipm-assurance-maladie-obligatoire-salaries"),
- ("Un régime obligatoire pour les indépendants", "Commerçants, artisans, professions libérales, agriculteurs, transporteurs, pêcheurs, artistes et mandataires non salariés relèvent d'un régime obligatoire couvrant maladie, retraite, famille et accidents du travail (art. 254 et 256).", "travailleurs-independants-securite-sociale"),
- ("La diaspora peut cotiser pour sa retraite", "Le Sénégalais établi à l'étranger sans couverture dans son pays d'accueil peut s'affilier volontairement à la branche retraite du régime des indépendants (art. 257).", "senegalais-exterieur-etrangers-securite-sociale"),
+ ("Un régime obligatoire pour les indépendants", "Commerçants, artisans, professions libérales, agriculteurs, transporteurs, pêcheurs, artistes et mandataires non salariés relèvent d'un régime obligatoire couvrant maladie, retraite, famille et accidents du travail (art. 254 et 256). Les conditions seront fixées par décret (art. 254 et 258) ; aucun n'est paru à la date de mise à jour.", "travailleurs-independants-securite-sociale"),
+ ("La diaspora peut cotiser pour sa retraite", "Le Sénégalais établi à l'étranger sans couverture dans son pays d'accueil peut s'affilier volontairement à la branche retraite du régime des indépendants (art. 257). Les conditions seront fixées par décret (art. 257) ; aucun n'est paru à la date de mise à jour.", "senegalais-exterieur-etrangers-securite-sociale"),
  ("Stagiaires, élèves et apprentis couverts contre les accidents du travail", "La couverture s'étend aux apprentis, stagiaires, élèves de la formation professionnelle et détenus sous contrat ; la structure qui encadre l'activité les affilie (art. 99).", "apprentis-stagiaires-occasionnels-securite-sociale"),
  ("Le silence de la caisse vaut prise en charge", "Sans décision dans les soixante jours francs de la réception de la déclaration, la prise en charge de l'accident devient obligatoire (art. 112). Pour les soins complémentaires, le silence de quinze jours vaut accord (art. 117).", "reconnaissance-accident-enquete-60-jours"),
  ("Les maladies hors tableau peuvent être reconnues", "Une maladie non inscrite au tableau est présumée professionnelle si elle est essentiellement et directement causée par le travail habituel, après avis d'un comité médical en quatre-vingt-dix jours (art. 102).", "maladie-professionnelle-reconnaissance"),
  ("La faute inexcusable répartie entre utilisateur, intérim et sous-traitant", "La majoration due à la victime pèse sur l'entreprise responsable : utilisatrice, de travail temporaire ou extérieure (art. 128).", "faute-inexcusable-faute-victime-tiers"),
- ("Des règles de recouvrement complètes et datées", "Mise en demeure avec trente jours francs, contrainte, opposition en quinze jours francs avec caution de la moitié de la créance, taxation d'office à 70 % annulée sans réponse en trente jours, pénalité de 1 % par jour pour défaut de déclaration (art. 297 à 324).", "mise-en-demeure-contrainte-opposition"),
- ("Une gouvernance resserrée des caisses", "Conseil tripartite de quatorze membres, directeur général nommé pour cinq ans après appel à candidatures et lié par un contrat de performance, études actuarielles tous les cinq ans, procédures dématérialisables (art. 19, 44, 45, 70 et 86).", "institutions-prevoyance-sociale-gouvernance"),
+ ("Des règles de recouvrement complètes et datées", "Mise en demeure avec trente jours francs, contrainte, opposition en quinze jours francs avec caution de la moitié de la créance, taxation d'office sur la dernière déclaration majorée de 70 % (ou, à défaut de toute déclaration, sur les salaires de la profession), annulée si la caisse ne répond pas dans les trente jours francs à une contestation formée dans les quinze jours francs (art. 321 et 323), pénalité de 1 % par jour pour défaut de déclaration (art. 297 à 324).", "mise-en-demeure-contrainte-opposition"),
+ ("Une gouvernance resserrée des caisses", "Conseil tripartite de quatorze membres, sauf pour les IPM dont la composition est fixée par décret (art. 19), directeur général nommé pour cinq ans après appel à candidatures et lié par un contrat de performance, études actuarielles tous les cinq ans, procédures dématérialisables (art. 19, 44, 45, 70 et 86).", "institutions-prevoyance-sociale-gouvernance"),
 ]
 
 
@@ -368,7 +381,7 @@ def nouveau_code_page():
     main += '<div class="conteneur page-simple"><div class="prose article">'
     main += '<section class="essentiel"><b>%s L\'essentiel</b><p>Adoptée par l\'Assemblée nationale le 18 août 2026, promulguée le 3 septembre 2026 et publiée au Journal officiel n° 7932 du 18 septembre 2026, la loi n° 2026-19 est le premier Code de la sécurité sociale refondu depuis un demi-siècle. Il ne fixe pas lui-même la plupart des montants : taux, rentes, âge de la retraite et prestations familiales relèvent de décrets et d\'arrêtés à venir. <a href="/textes-d-application/">Voir les textes attendus</a>.</p></section>' % ICONES["eclair"]
     main += blocs
-    main += '<h2 id="ce-qui-ne-change-pas">Ce qui ne change pas tout de suite</h2><p>Les procédures engagées avant l\'entrée en vigueur restent soumises aux anciennes lois, et les droits acquis comme les prestations déjà attribuées sont préservés, notamment l\'allocation de solidarité et l\'allocation forfaitaire cadre (art. 325). Tant que les arrêtés de taux ne sont pas publiés, les cotisations restent calculées aux taux et plafonds du 1er janvier 2026.</p>'
+    main += '<h2 id="ce-qui-ne-change-pas">Ce qui ne change pas tout de suite</h2><p>Les procédures engagées avant l\'entrée en vigueur restent soumises aux anciennes lois, et les droits acquis comme les prestations déjà attribuées sont préservés, notamment l\'allocation de solidarité et l\'allocation forfaitaire cadre (art. 325). Le Code ne prévoit pas expressément le maintien des anciens taux et plafonds. En pratique, à la date du 14 décembre 2026, les institutions continuent d\'appliquer ceux du 1er janvier 2026 (source secondaire : CLEISS), dans l\'attente des arrêtés prévus aux articles 74 et 91.</p>'
     main += '<h2 id="par-theme">Toutes les fiches par thème</h2><div class="table-defile"><table><thead><tr><th>Thème</th><th>Fiches</th></tr></thead><tbody>%s</tbody></table></div>' % tableau
     main += yoon_aside(chemin) + alertes("nouveau-code") + partage("Nouveau Code de la sécurité sociale 2026 : ce qui change", chemin, "nouveau-code")
     main += '<section><h2 id="sources">Sources</h2><ul class="sources"><li><span>Loi n° 2026-19 du 3 septembre 2026 portant Code de la sécurité sociale, Journal officiel n° 7932 du 18 septembre 2026</span><span class="etiquette etiquette-ok">Texte du Journal officiel</span></li><li><span>Dossier Vie-Publique.sn sur le projet de loi n° 16/2026 (adoption le 18 août 2026)</span><span class="etiquette etiquette-ok">Source officielle de présentation</span></li></ul></section>'
@@ -411,7 +424,7 @@ def accueil():
         '<a href="/outils/calcul-cotisations-sociales/" tabindex="-1">Faire mon calcul</a></div></div></section>'
         '<div class="conteneur"><div class="chiffres">'
         '<div class="chiffre"><b>2 mois</b><span>Pour affilier chaque nouveau salarié, IPM comprise, quel que soit l\'effectif</span><small>Art. 90 et 268</small></div>'
-        '<div class="chiffre"><b>48 heures</b><span>Pour déclarer un accident du travail ; la caisse a 60 jours pour répondre</span><small>Art. 108 et 112</small></div>'
+        '<div class="chiffre"><b>48 heures</b><span>Pour déclarer un accident du travail ; la caisse a ensuite soixante jours francs, à compter de la réception de la déclaration, pour se prononcer</span><small>Art. 108 et 112</small></div>'
         '<div class="chiffre"><b>10 %% par mois</b><span>De majoration sur les cotisations payées en retard, plafonnée à 50 %%</span><small>Art. 320</small></div>'
         '</div></div>'
         '<div class="accueil-alertes"><div class="conteneur">%s<div data-gx-alertes data-titre="Recevez chaque décret du Code de la sécurité sociale, expliqué, le jour de sa parution"></div><p class="gx-lien-journal" style="margin:.6rem 0 0;font-weight:700"><a href="/textes-d-application/">Voir les textes d\'application attendus, article par article</a></p></div></div>'
@@ -471,7 +484,7 @@ def pages_simples(nb_textes):
            "<p>Il est édité par <strong>Aurélien Mizeret</strong>, consultant et formateur, qui accompagne depuis plus de dix ans les professionnels des ressources humaines, en France, en Belgique et en Afrique de l'Ouest. Il dirige aussi <a href=\"%s\" rel=\"noopener\">Keur Jàng</a>, plateforme de formations à distance pour le Sénégal et l'Afrique de l'Ouest, et <a href=\"%s\" rel=\"noopener\">Yoon RH</a>, logiciel RH pensé pour le Code du travail 2026.</p>"
            "<h2>Notre engagement</h2><ul><li>Une information gratuite, accessible sans inscription.</li><li>Chaque règle reliée à son article et à sa source.</li><li>Les incertitudes dites clairement, jamais masquées.</li><li>Une indépendance totale vis-à-vis des caisses de sécurité sociale.</li></ul>" % (e(utm("https://droitdutravailsenegal.com/", "qui", "qui")), e(utm("https://keur-jang.com/", "qui", "qui")), e(utm("https://yoonrh.com/", "qui", "qui"))))
     simple("/mises-a-jour/", "Mises à jour du site", "Mises à jour", "Journal des mises à jour de securitesocialesenegal.com.",
-           "<h2>13 décembre 2026</h2><ul><li>Ouverture du site : %d fiches pratiques, %d calculateurs, %d quiz.</li><li>Publication du texte intégral du Code de la sécurité sociale (loi n° 2026-19), 326 articles, relu d'après le Journal officiel n° 7932.</li><li>Ouverture de la page des %d textes d'application attendus.</li></ul>" % (len(FICHES), len(OUTILS), len(QUIZ), nb_textes))
+           "<h2>14 décembre 2026</h2><ul><li>Audit juridique complet : chaque fiche, chaque calculateur et chaque quiz a été confronté au texte du Code de la sécurité sociale (Journal officiel n° 7932), renvois compris.</li><li>Principales corrections : régime complémentaire de retraite (critère de l'article 243, pratique de l'IPRES et assiette présentés avec leurs réserves), maintien du salaire après un accident du travail (art. 108 et 139) et plafond du salaire journalier (art. 138), accident pendant le trajet vers le lieu des repas (art. 100), validation des périodes du salarié non déclaré, sanctions de l'entrave aux contrôles, âge retenu pour l'abattement de la pension de réversion.</li><li>Les montants qui dépendent d'un arrêté ou de la pratique d'une institution sont signalés comme tels, avec leur date de vérification.</li></ul><h2>13 décembre 2026</h2><ul><li>Ouverture du site : %d fiches pratiques, %d calculateurs, %d quiz.</li><li>Publication du texte intégral du Code de la sécurité sociale (loi n° 2026-19), 326 articles, relu d'après le Journal officiel n° 7932.</li><li>Ouverture de la page des %d textes d'application attendus.</li></ul>" % (len(FICHES), len(OUTILS), len(QUIZ), nb_textes))
     simple("/mentions-legales/", "Mentions légales et confidentialité", "Mentions légales et confidentialité", "Mentions légales, données personnelles et cookies de securitesocialesenegal.com.",
            "<h2>Éditeur</h2><p>Aurélien Mizeret, consultant et formateur, Rue du Nord 25 boîte E, 7500 Tournai (Belgique), numéro d'entreprise 1004.769.352. Contact : <a href=\"mailto:hello@aurelienmizeret.com\">hello@aurelienmizeret.com</a>. Directeur de la publication : Aurélien Mizeret.</p>"
            "<h2>Hébergement</h2><p>Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis.</p>"

@@ -5,6 +5,18 @@ import json, re, os
 ICI = os.path.dirname(os.path.abspath(__file__))
 ARTICLES = {int(k): v for k, v in json.load(open(os.path.join(ICI, "articles.json"), encoding="utf-8")).items()}
 
+
+def _nettoyer(texte):
+    """Retire les artefacts d'extraction du Journal officiel (en-têtes de page, mention de l'imprimerie, coquilles)."""
+    texte = re.sub(r"\s*EPUBLIQUEDUSENEGAL \d{1,2} \w+ \d{4}\s*", " ", texte)
+    texte = texte.replace(" RUFISQUE - Imprimerie e nationale DL n° 7885", "")
+    texte = texte.replace("1e r ", "1er ").replace("médecin- conseil", "médecin-conseil")
+    return texte.strip()
+
+
+for _a in ARTICLES.values():
+    _a["blocs"] = [[b[0], _nettoyer(b[1])] + list(b[2:]) for b in _a["blocs"] if _nettoyer(b[1])]
+
 # slug, titre de page, titre du Code, premier article, dernier article, résumé
 PAGES = [
     ("titre-1-dispositions-generales", "Titre I : dispositions générales", "Titre premier. Des dispositions générales", 1, 6,
