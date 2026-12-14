@@ -17,7 +17,7 @@ corps="""
 <h2 id="deux-formalites">Deux formalités distinctes</h2>
 <p>Le Code distingue deux opérations que l'on confond souvent :</p>
 <ul>
-<li><strong>L'immatriculation</strong> concerne l'entreprise. C'est la procédure par laquelle l'employeur s'enregistre auprès des institutions de prévoyance sociale pour déclarer et cotiser pour ses travailleurs (art. 3). Tout employeur au sens du Code du travail y est tenu (art. 89). Le Code ne fixe pas de délai : il renvoie aux règlements intérieurs des institutions. Faites-le au plus tard avant l'expiration du délai d'affiliation de deux mois de votre premier salarié (art. 90).</li>
+<li><strong>L'immatriculation</strong> concerne l'entreprise. C'est la procédure par laquelle l'employeur s'enregistre auprès des institutions de prévoyance sociale pour déclarer et cotiser pour ses travailleurs (art. 3). Tout employeur au sens du Code du travail y est tenu (Code de la sécurité sociale, art. 89). Le Code ne fixe pas de délai : il renvoie aux règlements intérieurs des institutions. Faites-le au plus tard avant l'expiration du délai d'affiliation de deux mois de votre premier salarié (art. 90).</li>
 <li><strong>L'affiliation</strong> concerne chaque salarié. C'est son rattachement obligatoire aux régimes de sécurité sociale (art. 3). L'employeur l'accomplit dans les <strong>deux mois</strong> qui suivent le premier embauchage du travailleur (art. 90).</li>
 </ul>
 <p>Les modalités pratiques (formulaires, pièces, canal de dépôt) relèvent des règlements intérieurs de chaque institution (art. 89 et 90). Le Code autorise aussi les institutions à dématérialiser l'ensemble de ces procédures (art. 70).</p>
@@ -529,12 +529,12 @@ h1="Litige avec la CSS, l'IPRES ou une IPM : le contentieux de la sécurité soc
 title="Contentieux de la sécurité sociale au Sénégal : tribunal du travail, gratuité",
 desc="Les litiges de sécurité sociale (cotisations et prestations) relèvent du tribunal du travail, même contre l'État. Procédure gratuite, assistance judiciaire pour les victimes et allocataires. Articles 290 à 295 du Code 2026.",
 arts="Code de la sécurité sociale 2026, art. 290 à 295, 299, 303 et 306", statut="ok",
-essentiel="Sauf exception, tous les litiges nés du Code de la sécurité sociale vont devant le tribunal du travail, même quand l'État ou une collectivité est en cause (art. 292). Les procédures sont gratuites (art. 291). Les allocataires, les victimes d'accident du travail et leurs ayants droit, ainsi que les attributaires des prestations, bénéficient de l'assistance judiciaire en première instance et en appel, dans les conditions fixées par le Code du travail (art. 295).",
+essentiel="Sauf exception, tous les litiges nés du Code de la sécurité sociale vont devant le tribunal du travail, même quand l'État ou une collectivité est en cause (art. 292). Les procédures sont gratuites (art. 291). Les allocataires, les victimes d'accident du travail et leurs ayants droit, ainsi que les attributaires des prestations, bénéficient de l'assistance judiciaire en première instance et en appel, dans les conditions fixées par le Code du travail (Code de la sécurité sociale, art. 295).",
 corps="""
 <h2 id="deux-contentieux">Deux familles de litiges</h2>
 <ul>
 <li><strong>Recouvrement des cotisations</strong> : immatriculation, affiliation, déclarations nominatives, assiette, taux, non-reversement (art. 290). Procédure propre des articles 290 à 308 (art. 294) : mise en demeure, contrainte, opposition.</li>
-<li><strong>Prestations</strong> : ouverture et liquidation des droits, service des prestations, qualité de bénéficiaire, contrôle médical (art. 290). Procédure du Code du travail (art. 294).</li>
+<li><strong>Prestations</strong> : ouverture et liquidation des droits, service des prestations, qualité de bénéficiaire, contrôle médical (art. 290). Procédure : celle du Code du travail pour les prestations (Code de la sécurité sociale, art. 294).</li>
 </ul>
 
 <h2 id="quel-tribunal">Quel tribunal ?</h2>
@@ -582,11 +582,11 @@ h1="Contrôles, fraude aux prestations et sanctions pénales dans le Code de la 
 title="Contrôles et sanctions de la sécurité sociale au Sénégal : amendes, fraude",
 desc="Agents habilités et inspecteurs du travail contrôlent les entreprises ; l'entrave aux agents des caisses est punie de 500 000 à 2 000 000 FCFA ; la fraude aux prestations relève de l'escroquerie. Articles 60 et 309 à 318.",
 arts="Code de la sécurité sociale 2026, art. 60 et 309 à 318", statut="attente",
-essentiel="Les entreprises sont contrôlées par l'inspection du travail et de la sécurité sociale et par des agents des institutions habilités chaque année (art. 60). Entraver l'action des agents habilités des institutions est puni de 500 000 à 2 000 000 FCFA d'amende et de quinze jours à trois mois d'emprisonnement, ou de l'une de ces deux peines (art. 313). Entraver l'inspecteur du travail et de la sécurité sociale est puni des peines du Code du travail (art. 312) : 1 000 000 à 10 000 000 FCFA d'amende et trois mois à un an d'emprisonnement, ou l'une de ces deux peines (Code du travail, art. 457). La fraude ou la fausse déclaration pour obtenir des prestations est punie comme une escroquerie, avec remboursement de l'indu (art. 310). Le montant des amendes administratives sera fixé par décret (art. 309).",
+essentiel="Les entreprises sont contrôlées par l'inspection du travail et de la sécurité sociale et par des agents des institutions habilités chaque année (art. 60). Entraver l'action des agents habilités des institutions est puni de 500 000 à 2 000 000 FCFA d'amende et de quinze jours à trois mois d'emprisonnement, ou de l'une de ces deux peines (art. 313). Entraver l'inspecteur du travail et de la sécurité sociale est puni des peines prévues par le Code du travail (Code de la sécurité sociale, art. 312 ; Code du travail, art. 457) : 1 000 000 à 10 000 000 FCFA d'amende et trois mois à un an d'emprisonnement, ou l'une de ces deux peines (Code du travail, art. 457). La fraude ou la fausse déclaration pour obtenir des prestations est punie comme une escroquerie, avec remboursement de l'indu (art. 310). Le montant des amendes administratives sera fixé par décret (art. 309).",
 corps="""
 <h2 id="qui-controle">Qui contrôle</h2>
 <ul>
-<li><strong>L'inspection du travail et de la sécurité sociale</strong>, dans les conditions du Code du travail (art. 60). Elle constate les infractions par procès-verbal faisant foi jusqu'à preuve contraire (art. 316).</li>
+<li><strong>L'inspection du travail et de la sécurité sociale</strong>, dans les conditions du Code du travail (Code de la sécurité sociale, art. 60). Elle constate les infractions par procès-verbal faisant foi jusqu'à preuve contraire (art. 316).</li>
 <li><strong>Les agents des institutions</strong> dont la liste est fixée chaque année par le directeur général du Travail et de la Sécurité sociale (art. 60).</li>
 <li><strong>Les officiers de police judiciaire</strong>, selon le droit commun (art. 317).</li>
 </ul>

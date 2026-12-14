@@ -245,7 +245,7 @@ corps="""
 
 <h2 id="paiement">Paiement et subrogation</h2>
 <ul>
-<li>L'institution paie la victime, aux intervalles prévus pour le salaire par le Code du travail (art. 143 et 144). Un mandat écrit au conjoint ou à un tiers vaut pour un seul paiement.</li>
+<li>L'institution paie la victime, aux intervalles prévus pour le salaire par le Code du travail (Code de la sécurité sociale, art. 143 et 144). Un mandat écrit au conjoint ou à un tiers vaut pour un seul paiement.</li>
 <li>L'institution peut surseoir au paiement pour procéder aux vérifications nécessaires sous huitaine à compter de la notification du sursis ; si la victime est mineure, l'indemnité est versée à son représentant légal (art. 143).</li>
 <li>L'employeur qui maintient <strong>tout le salaire</strong> est subrogé de plein droit dans les indemnités journalières, s'il est en règle avec l'institution (art. 145).</li>
 <li>L'institution ne peut pas suspendre l'indemnité au motif que l'employeur maintient tout ou partie du salaire (art. 145).</li>
