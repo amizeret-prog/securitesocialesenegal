@@ -188,6 +188,9 @@ corps="""
 <li>La reprise d'une activité suspend la pension (art. 217).</li>
 </ul>
 
+<h2 id="impot-sur-la-pension">L'impôt sur la pension</h2>
+<p>La pension de retraite est imposable à l'impôt sur le revenu, après un abattement de 40 % qui ne peut être inférieur à 1 800 000 FCFA par an (Code général des impôts, art. 164). La caisse retient aussi la taxe représentative de l'impôt du minimum fiscal. Le détail et un calculateur sur <a href="https://impotssenegal.com/fiches/pension-retraite-impot-sur-le-revenu/?utm_source=securitesocialesenegal&amp;utm_medium=site&amp;utm_campaign=contenu&amp;utm_content=retraite" rel="noopener">impotssenegal.com</a>.</p>
+
 <h2 id="erreurs-frequentes">Les erreurs fréquentes</h2>
 <ul>
 <li>Déposer la demande plus de douze mois après le départ et perdre des mois de pension.</li>

@@ -15,9 +15,9 @@
   var SITE = (SCRIPT && SCRIPT.getAttribute("data-site")) || "droitdutravailsenegal";
   var URL_API = "https://kydhlkvyhujrhpmzupwc.supabase.co/rest/v1/rpc/capter_contact";
   var CLE_API = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt5ZGhsa3Z5aHVqcmhwbXp1cHdjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MTE5NjgsImV4cCI6MjExMDQ4Nzk2OH0.NGStVHclWklRtYgaS9gEwwU4u0jYUx__ZP9m9UJE5-I";
-  var NOMS = { droitdutravailsenegal: "Droit du travail Sénégal", securitesociale: "Sécurité sociale Sénégal", "keur-jang": "Keur Jàng", yoonrh: "Yoon RH" };
-  var CONFIDENTIALITE = { droitdutravailsenegal: "/mentions-legales/#confidentialite", securitesociale: "/mentions-legales/#confidentialite", "keur-jang": "/mentions-legales#donnees", yoonrh: "/confidentialite" };
-  var ACCORD = "J'accepte d'être recontacté(e) par WhatsApp ou e-mail au sujet des Codes du travail et de la sécurité sociale 2026 et des services de droitdutravailsenegal.com, securitesocialesenegal.com, Yoon RH et Keur Jàng. Désinscription à tout moment.";
+  var NOMS = { droitdutravailsenegal: "Droit du travail Sénégal", securitesociale: "Sécurité sociale Sénégal", impots: "Impôts Sénégal", "keur-jang": "Keur Jàng", yoonrh: "Yoon RH" };
+  var CONFIDENTIALITE = { droitdutravailsenegal: "/mentions-legales/#confidentialite", securitesociale: "/mentions-legales/#confidentialite", impots: "/mentions-legales/#confidentialite", "keur-jang": "/mentions-legales#donnees", yoonrh: "/confidentialite" };
+  var ACCORD = SITE === "impots" ? "J'accepte d'être recontacté(e) par WhatsApp ou e-mail au sujet du Code général des impôts et des services de impotssenegal.com, droitdutravailsenegal.com, securitesocialesenegal.com, Yoon RH et Keur Jàng. Désinscription à tout moment." : "J'accepte d'être recontacté(e) par WhatsApp ou e-mail au sujet des Codes du travail et de la sécurité sociale 2026 et des services de droitdutravailsenegal.com, securitesocialesenegal.com, Yoon RH et Keur Jàng. Désinscription à tout moment.";
 
   /* ---------- Mémoire locale (le visiteur n'a pas à se répéter) ---------- */
   function lire(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
@@ -157,12 +157,12 @@
     setTimeout(function () { window.print(); setTimeout(fini, 1500); }, 60);
   }
   /* Après chaque contact capté : l'offre qui correspond au profil déclaré (employeur : Yoon RH ; salarié : Keur Jàng). */
-  var SRC = { droitdutravailsenegal: "ddts", securitesociale: "ssn", "keur-jang": "keurjang", yoonrh: "yoon" };
+  var SRC = { droitdutravailsenegal: "ddts", securitesociale: "ssn", impots: "imp", "keur-jang": "keurjang", yoonrh: "yoon" };
   function prixYoon(n) { n = Math.max(10, Math.ceil(n)); return 10000 + (Math.min(n, 100) - 10) * 1000 + Math.max(0, n - 100) * 800; }
   function milliers(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
   function suite(v, outil) {
     if (SITE === "yoonrh") return "";
-    var q = "src=" + SRC[SITE] + "&utm_source=" + (SITE === "securitesociale" ? "securitesocialesenegal" : SITE) + "&utm_medium=site&utm_campaign=merci-" + encodeURIComponent(outil || "contact");
+    var q = "src=" + SRC[SITE] + "&utm_source=" + (SITE === "securitesociale" ? "securitesocialesenegal" : SITE === "impots" ? "impotssenegal" : SITE) + "&utm_medium=site&utm_campaign=merci-" + encodeURIComponent(outil || "contact");
     if (v.profil === "rh" || v.profil === "dirigeant") {
       var n = parseInt(String(v.effectif || "").replace(/\D/g, ""), 10), prix = "";
       if (n > 0) prix = n <= 5 ? " Avec " + n + " salarié" + (n > 1 ? "s" : "") + ", Yoon RH reste gratuit à vie." : " Pour " + n + " salariés, l'offre complète coûte " + milliers(prixYoon(n)) + " FCFA par mois après l'essai.";
@@ -177,9 +177,9 @@
   function pied(v) {
     var pro = v.profil === "rh" || v.profil === "dirigeant";
     return '<div class="gx-p-pied"><b>' + esc(NOMS[SITE]) + "</b> · " + esc(location.hostname) + "<br>" +
-      (pro ? (SITE === "securitesociale" ? "Yoon RH tient à jour embauches, contrats, absences et sorties, dont dépendent vos déclarations sociales : yoonrh.com (gratuit jusqu'à 5 salariés)." : "Yoon RH suit automatiquement ces échéances pour tous vos salariés, avec l'article du Code à chaque alerte : yoonrh.com (gratuit jusqu'à 5 salariés).")
+      (pro ? (SITE === "impots" ? "Yoon RH tient à jour vos salariés, leurs contrats et leurs dates, base de la retenue sur salaire et de la contribution forfaitaire : yoonrh.com (gratuit jusqu'à 5 salariés)." : SITE === "securitesociale" ? "Yoon RH tient à jour embauches, contrats, absences et sorties, dont dépendent vos déclarations sociales : yoonrh.com (gratuit jusqu'à 5 salariés)." : "Yoon RH suit automatiquement ces échéances pour tous vos salariés, avec l'article du Code à chaque alerte : yoonrh.com (gratuit jusqu'à 5 salariés).")
            : "Pour aller plus loin : les formations Keur Jàng, en direct et à distance : keur-jang.com") +
-      "<br>Document d'information générale, établi à partir " + (SITE === "securitesociale" ? "du Code de la sécurité sociale 2026 (loi n° 2026-19)" : "du Code du travail 2026 (loi n° 2026-18) et de la CCNI") + ". Il ne remplace pas un conseil juridique adapté à votre situation.</div>";
+      "<br>Document d'information générale, établi à partir " + (SITE === "impots" ? "du Code général des impôts en vigueur (édition DGID de janvier 2025) et du projet de nouveau CGI annoncé en décembre 2026" : SITE === "securitesociale" ? "du Code de la sécurité sociale 2026 (loi n° 2026-19)" : "du Code du travail 2026 (loi n° 2026-18) et de la CCNI") + ". Il ne remplace pas un conseil juridique adapté à votre situation.</div>";
   }
   function tete() { return '<div class="gx-p-tete"><span class="gx-p-site">' + esc(NOMS[SITE]) + '</span><span class="gx-p-date">' + aujourdhui() + "</span></div>"; }
   window.GX = { envoyer: envoyer, formulaire: formulaire, imprimer: imprimer, esc: esc };
@@ -201,14 +201,14 @@
     });
   });
   pret(function () {
-    if (SITE !== "droitdutravailsenegal" && SITE !== "securitesociale") return;
+    if (SITE !== "droitdutravailsenegal" && SITE !== "securitesociale" && SITE !== "impots") return;
     var titre = (document.querySelector("h1") || {}).textContent || document.title;
 
     /* Calculateurs */
     document.querySelectorAll("form[data-calc]").forEach(function (form) {
       var res = form.querySelector(".resultat"); if (!res) return;
       var nom = form.getAttribute("data-calc"), pose = false;
-      var profilProbable = { delegues: "rh", provision: "rh", paie: "rh", cotisations: "rh", majorations: "rh", echeances: "rh" }[nom];
+      var profilProbable = { ir: "salarie", cfce: "rh", cgu: "dirigeant", tva: "dirigeant", retard: "dirigeant", delais: "dirigeant", delegues: "rh", provision: "rh", paie: "rh", cotisations: "rh", majorations: "rh", echeances: "rh" }[nom];
       new MutationObserver(function () {
         if (pose || !res.textContent.trim()) return;
         pose = true;
@@ -304,7 +304,7 @@
           imprimer(tete() + '<div class="gx-att"><p style="font:700 11pt Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#0B4A2C">Attestation de participation</p>' +
             "<p>Nous attestons que</p><p class=\"gx-att-nom\">" + esc(v.prenom) + "</p><p>a complété le quiz</p><p><b>" + esc(nomQuiz) + "</b></p>" +
             '<p class="gx-att-score">Score : ' + esc(score) + "</p><p>le " + aujourdhui() + " sur " + esc(location.hostname) + "</p></div>" +
-            '<div class="gx-p-pied">Quiz d\'information fondé sur le ' + (SITE === "securitesociale" ? "Code de la sécurité sociale 2026 (loi n° 2026-19)" : "Code du travail 2026 (loi n° 2026-18)") + '. Cette attestation constate une participation ; elle n\'est pas un diplôme ni une certification.</div>');
+            '<div class="gx-p-pied">Quiz d\'information fondé sur le ' + (SITE === "impots" ? "Code général des impôts et le projet de nouveau CGI" : SITE === "securitesociale" ? "Code de la sécurité sociale 2026 (loi n° 2026-19)" : "Code du travail 2026 (loi n° 2026-18)") + '. Cette attestation constate une participation ; elle n\'est pas un diplôme ni une certification.</div>');
         }
       });
     }
@@ -312,11 +312,11 @@
     /* Alertes des décrets */
     document.querySelectorAll("[data-gx-alertes]").forEach(function (place) {
       place.appendChild(formulaire({
-        outil: "alertes", sur: "Alertes Code 2026",
+        outil: "alertes", sur: SITE === "impots" ? "Alertes nouveau CGI" : "Alertes Code 2026",
         titre: place.getAttribute("data-titre") || "Soyez prévenu le jour où un décret d'application paraît",
-        sous: "Plus de cinquante textes d'application sont annoncés. Pour chacun : ce qui change, pour qui, à partir de quand. Par WhatsApp ou par e-mail.",
+        sous: SITE === "impots" ? "Dépôt à l'Assemblée, vote, promulgation, Journal officiel : à chaque étape du nouveau Code général des impôts, ce qui change, pour qui, à partir de quand. Par WhatsApp ou par e-mail." : "Plus de cinquante textes d'application sont annoncés. Pour chacun : ce qui change, pour qui, à partir de quand. Par WhatsApp ou par e-mail.",
         bouton: "Recevoir les alertes",
-        merci: function (v) { return "C'est noté, " + esc(v.prenom) + " : vous recevrez chaque nouveau texte, expliqué. <a href=\"https://chat.whatsapp.com/H7GpmYaBnXi3at58sfj9HP\" rel=\"noopener\" target=\"_blank\">Rejoindre aussi le groupe WhatsApp</a>"; }
+        merci: function (v) { return SITE === "impots" ? "C'est noté, " + esc(v.prenom) + " : vous serez prévenu à chaque étape du nouveau Code général des impôts, expliquée." : "C'est noté, " + esc(v.prenom) + " : vous recevrez chaque nouveau texte, expliqué. <a href=\"https://chat.whatsapp.com/H7GpmYaBnXi3at58sfj9HP\" rel=\"noopener\" target=\"_blank\">Rejoindre aussi le groupe WhatsApp</a>"; }
       }));
     });
 
@@ -326,7 +326,7 @@
       var accord = document.createElement("label");
       accord.className = "gx-question-accord";
       accord.style.cssText = "display:flex;gap:.5rem;align-items:flex-start;font-weight:500;font-size:.88rem;margin:.4rem 0 .8rem";
-      accord.innerHTML = '<input type="checkbox" name="alertes" value="oui" style="margin-top:.25rem"> <span>Je veux aussi recevoir les alertes sur les décrets d\'application. ' + esc(ACCORD) + "</span>";
+      accord.innerHTML = '<input type="checkbox" name="alertes" value="oui" style="margin-top:.25rem"> <span>' + (SITE === "impots" ? "Je veux aussi recevoir les alertes sur le nouveau Code général des impôts. " : "Je veux aussi recevoir les alertes sur les décrets d'application. ") + esc(ACCORD) + "</span>";
       fq.insertBefore(accord, fq.querySelector('button[type="submit"]'));
       fq.addEventListener("submit", function () {
         var contact = (fq.contact && fq.contact.value || "").trim();

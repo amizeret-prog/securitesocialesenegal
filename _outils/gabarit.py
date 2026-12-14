@@ -133,7 +133,7 @@ def pied(chemin):
         '<div class="pied-actions"><a class="bouton bouton-wa" href="%s" rel="noopener" target="_blank">%s Rejoindre les alertes</a><a class="bouton bouton-soleil" href="/poser-une-question/">%s Poser une question</a></div></div>\n'
         "<div><h2>Thèmes</h2><ul>%s</ul></div>\n"
         '<div><h2>Outils</h2><ul><li><a href="/outils/">Calculateurs</a></li><li><a href="/quiz/">Quiz</a></li><li><a href="/nouveau-code-securite-sociale-2026/">Nouveau Code 2026</a></li><li><a href="/code-securite-sociale/">Le Code article par article</a></li><li><a href="/textes-d-application/">Textes d\'application attendus</a></li><li><a href="/fiches/">Toutes les fiches</a></li></ul></div>\n'
-        "<div><h2>La même équipe</h2><ul><li>%s</li><li>%s</li><li>%s</li><li>%s</li><li><a href=\"/qui-sommes-nous/\">Qui sommes-nous</a></li><li><a href=\"/methode-et-sources/\">Méthode et sources</a></li><li><a href=\"/mises-a-jour/\">Mises à jour</a></li><li><a href=\"/mentions-legales/\">Mentions légales</a></li></ul></div>\n"
+        "<div><h2>La même équipe</h2><ul><li>%s</li><li>%s</li><li>%s</li><li>%s</li><li>%s</li><li><a href=\"/qui-sommes-nous/\">Qui sommes-nous</a></li><li><a href=\"/methode-et-sources/\">Méthode et sources</a></li><li><a href=\"/mises-a-jour/\">Mises à jour</a></li><li><a href=\"/mentions-legales/\">Mentions légales</a></li></ul></div>\n"
         '</div><div class="pied-bas"><div class="conteneur">Éditeur et directeur de la publication : Aurélien Mizeret, consultant et formateur (Tournai, Belgique), avec un relais à Dakar. Contact : <a href="mailto:hello@aurelienmizeret.com">hello@aurelienmizeret.com</a>. Dernière mise à jour : %s. Aucun cookie de mesure d\'audience. Site indépendant : il n\'est ni la CSS, ni l\'IPRES, ni une IPM.</div></div></footer>\n'
         '<div class="barre-mobile"><a class="bouton bouton-soleil" href="/outils/">%s Calculateurs</a></div>\n'
         '<script src="/assets/index.js?v=%s" defer></script>\n'
@@ -144,6 +144,7 @@ def pied(chemin):
     ) % (
         NOM, SOUS, WA_GROUPE, ICONES["wa"], ICONES["question"], themes,
         a_ext("https://droitdutravailsenegal.com/", "pied", chemin, "Droit du travail Sénégal"),
+        a_ext("https://impotssenegal.com/", "pied", chemin, "Impôts Sénégal, le CGI expliqué"),
         a_ext("https://yoonrh.com/", "pied", chemin, "Yoon RH, logiciel RH"),
         a_ext("https://keur-jang.com/", "pied", chemin, "Formations Keur Jàng"),
         a_ext("https://keur-jang.com/studio/", "pied", chemin, "Keur Jàng Studio RH"),

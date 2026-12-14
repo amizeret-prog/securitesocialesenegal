@@ -147,7 +147,7 @@ corps="""
 <li>les indemnités, primes et gratifications (ancienneté, rendement, treizième mois, prime de fin d'année...) ;</li>
 <li>tous les autres avantages en espèces et en nature (logement, véhicule, nourriture...).</li>
 </ul>
-<p>Les avantages en nature sont évalués forfaitairement <strong>comme en matière d'impôt</strong> (art. 73) : on reprend la valeur retenue pour l'impôt sur le revenu.</p>
+<p>Les avantages en nature sont évalués forfaitairement <strong>comme en matière d'impôt</strong> (art. 73) : on reprend la valeur retenue pour l'impôt sur le revenu. Le barème officiel (logement, véhicule, domestiques) est détaillé sur <a href="https://impotssenegal.com/fiches/avantages-en-nature-logement-voiture-salaire/?utm_source=securitesocialesenegal&amp;utm_medium=site&amp;utm_campaign=contenu&amp;utm_content=assiette" rel="noopener">impotssenegal.com</a>, avec un <a href="https://impotssenegal.com/outils/calcul-avantages-en-nature/?utm_source=securitesocialesenegal&amp;utm_medium=site&amp;utm_campaign=contenu&amp;utm_content=assiette" rel="noopener">calculateur</a>.</p>
 
 <h2 id="ce-qui-sort">Ce qui en sort</h2>
 <p>L'article 73 exclut deux catégories : les <strong>frais professionnels</strong> et les <strong>indemnités représentatives de remboursement de frais</strong>. Une indemnité qui rembourse une dépense réelle engagée pour le travail (déplacement, mission) n'est pas cotisable. Une somme forfaitaire versée sans lien avec une dépense réelle risque d'être requalifiée en complément de salaire.</p>
