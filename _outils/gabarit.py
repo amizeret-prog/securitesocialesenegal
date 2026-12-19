@@ -134,12 +134,13 @@ def pied(chemin):
         "<div><h2>Thèmes</h2><ul>%s</ul></div>\n"
         '<div><h2>Outils</h2><ul><li><a href="/outils/">Calculateurs</a></li><li><a href="/quiz/">Quiz</a></li><li><a href="/nouveau-code-securite-sociale-2026/">Nouveau Code 2026</a></li><li><a href="/code-securite-sociale/">Le Code article par article</a></li><li><a href="/textes-d-application/">Textes d\'application attendus</a></li><li><a href="/fiches/">Toutes les fiches</a></li></ul></div>\n'
         "<div><h2>La même équipe</h2><ul><li>%s</li><li>%s</li><li>%s</li><li>%s</li><li>%s</li><li><a href=\"/qui-sommes-nous/\">Qui sommes-nous</a></li><li><a href=\"/methode-et-sources/\">Méthode et sources</a></li><li><a href=\"/mises-a-jour/\">Mises à jour</a></li><li><a href=\"/mentions-legales/\">Mentions légales</a></li></ul></div>\n"
-        '</div><div class="pied-bas"><div class="conteneur">Éditeur et directeur de la publication : Aurélien Mizeret, consultant et formateur (Tournai, Belgique), avec un relais à Dakar. Contact : <a href="mailto:hello@aurelienmizeret.com">hello@aurelienmizeret.com</a>. Dernière mise à jour : %s. Aucun cookie de mesure d\'audience. Site indépendant : il n\'est ni la CSS, ni l\'IPRES, ni une IPM.</div></div></footer>\n'
+        '</div><div class="pied-bas"><div class="conteneur">Éditeur et directeur de la publication : Aurélien Mizeret, consultant et formateur (Tournai, Belgique), avec un relais à Dakar. Contact : <a href="mailto:hello@aurelienmizeret.com">hello@aurelienmizeret.com</a>. Dernière mise à jour : %s. Mesure d\'audience Google Analytics, uniquement avec votre accord. <a href="#" data-cookies>Gérer les cookies</a>. Site indépendant : il n\'est ni la CSS, ni l\'IPRES, ni une IPM.</div></div></footer>\n'
         '<div class="barre-mobile"><a class="bouton bouton-soleil" href="/outils/">%s Calculateurs</a></div>\n'
         '<script src="/assets/index.js?v=%s" defer></script>\n'
         '<script src="/assets/app.js?v=%s" defer></script>\n'
         '<script src="/assets/affiliation.js?v=%s" defer></script>\n'
         '<script src="/assets/galaxie.js?v=%s" data-site="securitesociale" defer></script>\n'
+        '<script src="/assets/mesure.js?v=2026-12-19a" defer></script>\n'
         "</body>\n</html>\n"
     ) % (
         NOM, SOUS, WA_GROUPE, ICONES["wa"], ICONES["question"], themes,
