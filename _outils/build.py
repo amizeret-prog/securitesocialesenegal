@@ -6,6 +6,7 @@ import gabarit as S
 from code_plan import PAGES, ARTICLES, page_de, lien, autoliens
 import fiches_cotisations, fiches_at, fiches_prestations
 from outils_quiz import OUTILS, QUIZ
+import annuaire
 
 FICHES = fiches_cotisations.FICHES + fiches_at.FICHES + fiches_prestations.FICHES
 PAR_SLUG = {f["slug"]: f for f in FICHES}
@@ -85,6 +86,8 @@ def fiche_page(f):
     if employeur:
         main += yoon_bande(chemin) + "\n"
     main += corps + "\n" + outil_bloc + "\n"
+    if f["slug"] in annuaire.FICHES_LIEES:
+        main += annuaire.lien_fiche() + "\n"
     main += (yoon_aside(chemin) if employeur else kj_aside(chemin)) + "\n"
     main += '<section class="faq"><h2 id="faq">Questions fréquentes</h2>%s</section>\n' % faq
     main += alertes(depuis) + "\n"
@@ -408,7 +411,7 @@ def accueil():
         '<li><a href="/outils/calcul-cotisations-sociales/">Calculer les cotisations d\'un salaire</a></li>'
         '<li><a href="/outils/echeances-cotisations-affiliation/">Mes échéances de paiement et d\'affiliation</a></li>'
         '<li><a href="/fiches/majorations-retard-penalites-cotisations/">J\'ai payé en retard : combien ?</a></li>'
-        '<li><a href="/fiches/taxation-office-contestation/">Contester une taxation d\'office</a></li></ul></div></div>'
+        '<li><a href="/fiches/taxation-office-contestation/">Contester une taxation d\'office</a></li><li><a href="/annuaire-securite-sociale-sante/">Trouver mon agence CSS ou IPRES</a></li></ul></div></div>'
     ) % (ICONES["bouclier"], ICONES["argent"], e(utm("https://yoonrh.com/gestion?espace=reel", "yoon-accueil-profil-rh", "accueil")))
     themes = "".join('<a class="carte" href="/themes/%s/"><span class="rond">%s</span><strong>%s</strong><span>%s</span><span class="plus">%d fiches</span></a>' % (s, ICONES[ic], n, e(i), len([f for f in FICHES if f["theme"] == s])) for s, n, ic, i in THEMES)
     outils = "".join('<a class="carte carte-outil" href="/outils/%s/"><span class="rond">%s</span><strong>%s</strong><span>%s</span><span class="plus">Calculer</span></a>' % (o["slug"], ICONES.get(o["icone"], ICONES["calc"]), e(o["court"]), e(o["desc"][:110] + "…")) for o in OUTILS[:6])
@@ -434,9 +437,10 @@ def accueil():
         '<section class="section section-teinte"><div class="conteneur"><div class="section-tete"><div><h2>Le Code, article par article</h2><p>Les 326 articles de la loi n° 2026-19, avec un lien vers chaque fiche qui les explique.</p></div><a class="lien-fleche" href="/code-securite-sociale/">Lire le Code %s</a></div>'
         '<div class="cartes cartes-3"><a class="carte" href="/nouveau-code-securite-sociale-2026/"><span class="rond">%s</span><strong>Ce qui change en 2026</strong><span>Dix nouveautés concrètes, article par article.</span><span class="plus">Lire</span></a>'
         '<a class="carte" href="/textes-d-application/"><span class="rond">%s</span><strong>Les textes attendus</strong><span>Les décrets et arrêtés qui fixeront taux, rentes, âge et prestations.</span><span class="plus">Suivre</span></a>'
-        '<a class="carte" href="/quiz/"><span class="rond">%s</span><strong>Les quiz</strong><span>Testez vos connaissances et celles de vos équipes.</span><span class="plus">Jouer</span></a></div></div></section>'
+        '<a class="carte" href="/quiz/"><span class="rond">%s</span><strong>Les quiz</strong><span>Testez vos connaissances et celles de vos équipes.</span><span class="plus">Jouer</span></a>'
+        '<a class="carte" href="/annuaire-securite-sociale-sante/"><span class="rond">%s</span><strong>L\'annuaire</strong><span>Agences CSS et IPRES, SEN-CSU et hôpitaux publics, par région, avec la source de chaque adresse.</span><span class="plus">Trouver</span></a></div></div></section>'
         '<div class="conteneur">%s%s</div>'
-    ) % (alertes("accueil"), profils, len(OUTILS), ICONES["fleche"], outils, len(FICHES), ICONES["fleche"], themes, ICONES["fleche"], ICONES["eclair"], ICONES["cloche"], ICONES["question"], yoon_aside("/"), kj_aside("/"))
+    ) % (alertes("accueil"), profils, len(OUTILS), ICONES["fleche"], outils, len(FICHES), ICONES["fleche"], themes, ICONES["fleche"], ICONES["eclair"], ICONES["cloche"], ICONES["question"], ICONES["question"], yoon_aside("/"), kj_aside("/"))
     jsonld = [{"@context": "https://schema.org", "@type": "WebSite", "name": NOM, "url": DOMAINE + "/", "inLanguage": "fr-SN", "potentialAction": {"@type": "SearchAction", "target": DOMAINE + "/recherche/?q={q}", "query-input": "required name=q"}},
               {"@context": "https://schema.org", "@type": "Organization", "name": NOM, "url": DOMAINE, "logo": DOMAINE + "/icon-512.png", "founder": {"@type": "Person", "name": "Aurélien Mizeret"}}]
     page(chemin, "Sécurité sociale Sénégal : le Code 2026 expliqué, cotisations, accident du travail, retraite", "Fiches pratiques, calculateurs et texte intégral du nouveau Code de la sécurité sociale du Sénégal (loi n° 2026-19) : cotisations IPRES et CSS, IPM, accidents du travail, retraite.", main, jsonld=jsonld)
@@ -517,5 +521,5 @@ if __name__ == "__main__":
         fiche_page(f)
     theme_pages(); fiches_index(); code_pages()
     n = textes_page()
-    outils_pages(); quiz_pages(); nouveau_code_page(); accueil(); pages_simples(n); page_404(); fichiers_racine()
+    outils_pages(); quiz_pages(); nouveau_code_page(); accueil(); pages_simples(n); annuaire.page_annuaire(sm); page_404(); fichiers_racine()
     print("fiches", len(FICHES), "outils", len(OUTILS), "quiz", len(QUIZ), "textes", n, "pages", len(SITEMAP))
