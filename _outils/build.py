@@ -41,6 +41,10 @@ def mots(s):
     return len(plain(s).split())
 
 
+# Pages modifiées après la dernière mise à jour générale (MAJ_ISO) : leur date exacte part dans le sitemap pour que Google les revisite.
+MODIFIEES = {"/": "2026-12-20", annuaire.CHEMIN: "2026-12-20", **{"/fiches/%s/" % x: "2026-12-20" for x in annuaire.FICHES_LIEES}}
+
+
 def sm(chemin, prio="0.7"):
     SITEMAP.append((chemin, prio))
 
@@ -505,7 +509,7 @@ def page_404():
 
 
 def fichiers_racine():
-    open(os.path.join(SORTIE, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join("<url><loc>%s%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n" % (DOMAINE, c, MAJ_ISO, p) for c, p in SITEMAP) + "</urlset>\n")
+    open(os.path.join(SORTIE, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join("<url><loc>%s%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n" % (DOMAINE, c, MODIFIEES.get(c, MAJ_ISO), p) for c, p in SITEMAP) + "</urlset>\n")
     open(os.path.join(SORTIE, "robots.txt"), "w").write("User-agent: *\nAllow: /\nDisallow: /recherche/\n\nSitemap: %s/sitemap.xml\n" % DOMAINE)
     json.dump({"name": NOM, "short_name": "Sécu sociale SN", "description": "Fiches, calculateurs et texte intégral du Code de la sécurité sociale du Sénégal (2026).", "lang": "fr-SN", "start_url": "/", "display": "standalone", "background_color": "#0B2A45", "theme_color": "#0B2A45",
                "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]},
