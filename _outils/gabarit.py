@@ -176,7 +176,7 @@ def yoon_aside(chemin):
         "<p class=\"yoon-sous\">Contrats, catégories, entrées, sorties, absences et congés validés : les informations dont dépendent vos déclarations sociales restent exactes, au même endroit.</p>"
         "<ul class=\"yoon-points\"><li>Xam xam, l'IA de Yoon RH, rédige annonce, grille d'entretien et onboarding à partir d'une phrase</li><li>Contrat et classification dans chaque dossier</li><li>Absences et congés validés, soldes à jour</li><li>Registre du personnel tenu à l'écran</li></ul>"
         '<div class="yoon-actions"><a class="yoon-btn" href="%s" rel="noopener">Essayer 30 jours gratuitement %s</a><a class="yoon-lien" href="%s" rel="noopener">Faire le diagnostic de conformité gratuit %s</a></div>'
-        "<p class=\"yoon-mention\">Essai complet de 30 jours, sans carte ni engagement. Ensuite, gratuit jusqu'à 5 salariés, ou offre complète à 1 500 FCFA par salarié et par mois (15@0 FCFA minimum), Xam xam compris.</p></div></aside>"
+        "<p class=\"yoon-mention\">Essai complet de 30 jours, sans carte ni engagement. Ensuite, gratuit jusqu'à 5 salariés, ou offre complète à 1 500 FCFA par salarié et par mois (15 000 FCFA minimum), Xam xam compris.</p></div></aside>"
     ) % (YOON_LOGO, e(utm("https://yoonrh.com/gestion?espace=reel", "yoon-contenu", chemin)), ICONES["fleche"], e(utm("https://yoonrh.com/diagnostic", "yoon-outil", chemin)), ICONES["fleche"])
 
 
