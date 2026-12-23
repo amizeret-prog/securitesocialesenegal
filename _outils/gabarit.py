@@ -140,7 +140,7 @@ def pied(chemin):
         '<script src="/assets/index.js?v=%s" defer></script>\n'
         '<script src="/assets/app.js?v=%s" defer></script>\n'
         '<script src="/assets/affiliation.js?v=%s" defer></script>\n'
-        '<script src="/assets/galaxie.js?v=2026-12-23a" data-site="securitesociale" defer></script>\n'
+        '<script src="/assets/galaxie.js?v=2026-12-23b" data-site="securitesociale" defer></script>\n'
         '<script src="/assets/mesure.js?v=2026-12-19a" defer></script>\n'
         "</body>\n</html>\n"
     ) % (
