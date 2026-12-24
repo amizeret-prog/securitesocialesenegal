@@ -141,7 +141,7 @@ def pied(chemin):
         '<script src="/assets/app.js?v=%s" defer></script>\n'
         '<script src="/assets/affiliation.js?v=%s" defer></script>\n'
         '<script src="/assets/galaxie.js?v=2026-12-23b" data-site="securitesociale" defer></script>\n'
-        '<script src="/assets/mesure.js?v=2026-12-24a" defer></script>\n'
+        '<script src="/assets/mesure.js?v=2026-12-24b" defer></script>\n'
         "</body>\n</html>\n"
     ) % (
         NOM, SOUS, WA_GROUPE, ICONES["wa"], ICONES["question"], themes,
