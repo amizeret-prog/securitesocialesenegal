@@ -172,7 +172,7 @@ def etiquette(texte, genre=""):
 def yoon_aside(chemin):
     return (
         '<aside class="yoon" id="yoon-rh" aria-label="Yoon RH"><div class="yoon-texte"><p class="yoon-sur">%sYoon RH · SIRH à IA intégrée, pensé pour le Sénégal</p>'
-        "<p class=\"yoon-titre\">Yoon RH ne fait pas votre paie. Il tient à jour tout ce qui la rend juste.</p>"
+        "<p class=\"yoon-titre\">Des dossiers salariés justes avant chaque paie.</p>"
         "<p class=\"yoon-sous\">Contrats, catégories, entrées, sorties, absences et congés validés : les informations dont dépendent vos déclarations sociales restent exactes, au même endroit.</p>"
         "<ul class=\"yoon-points\"><li>Xam xam, l'IA de Yoon RH, rédige annonce, grille d'entretien et onboarding à partir d'une phrase</li><li>Contrat et classification dans chaque dossier</li><li>Absences et congés validés, soldes à jour</li><li>Registre du personnel tenu à l'écran</li></ul>"
         '<div class="yoon-actions"><a class="yoon-btn" href="%s" rel="noopener">Essayer 30 jours gratuitement %s</a><a class="yoon-lien" href="%s" rel="noopener">Faire le diagnostic de conformité gratuit %s</a></div>'
