@@ -9,7 +9,7 @@ MAJ = "14 décembre 2026"
 MAJ_ISO = "2026-12-14"
 WA_GROUPE = "https://chat.whatsapp.com/H7GpmYaBnXi3at58sfj9HP"
 SORTIE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "2026-12-27a"
+V = "2026-12-27b"
 SRC = "securitesocialesenegal"
 
 def e(s):
@@ -131,7 +131,7 @@ def pied(chemin):
         '<footer class="pied"><div class="conteneur">\n'
         '<div><a class="marque" href="/"><span class="marque-signe" aria-hidden="true">§</span><span>%s<small>%s</small></span></a>\n'
         "<p>Information juridique gratuite sur la sécurité sociale au Sénégal, à jour de la loi n° 2026-19, publiée par <a href=\"/qui-sommes-nous/\">Aurélien Mizeret</a>. Pour un cas précis, adressez-vous à votre institution de prévoyance sociale, à l'inspection du travail et de la sécurité sociale, à un syndicat ou à un avocat.</p>\n"
-        '<div class="pied-actions"><a class="bouton bouton-wa" href="%s" rel="noopener" target="_blank">%s Rejoindre les alertes</a><a class="bouton bouton-soleil" href="/poser-une-question/">%s Poser une question</a></div></div>\n'
+        '<div class="pied-actions"><a class="bouton bouton-wa" href="%s" rel="noopener" target="_blank">%s Rejoindre les alertes</a><a class="bouton bouton-soleil" href="/poser-une-question/">%s Poser une question</a><a class="btn-kj" href="%s" rel="noopener">%s Formations Keur Jàng</a></div></div>\n'
         "<div><h2>Thèmes</h2><ul>%s</ul></div>\n"
         '<div><h2>Outils</h2><ul><li><a href="/outils/">Calculateurs</a></li><!--sk:pied--><li><a href="/employe-de-maison/">Employé de maison</a></li><li><a href="/cabinets/">Trouver un cabinet</a></li><!--/sk:pied--><li><a href="/quiz/">Quiz</a></li><li><a href="/nouveau-code-securite-sociale-2026/">Nouveau Code 2026</a></li><li><a href="/code-securite-sociale/">Le Code article par article</a></li><li><a href="/textes-d-application/">Textes d\'application attendus</a></li><li><a href="/annuaire-securite-sociale-sante/">Annuaire CSS, IPRES et hôpitaux</a></li><li><a href="/fiches/">Toutes les fiches</a></li></ul></div>\n'
         "<div><h2>La même équipe</h2><ul><li>%s</li><li>%s</li><li>%s</li><li>%s</li><li>%s</li><li><a href=\"/qui-sommes-nous/\">Qui sommes-nous</a></li><li><a href=\"/methode-et-sources/\">Méthode et sources</a></li><li><a href=\"/mises-a-jour/\">Mises à jour</a></li><li><a href=\"/mentions-legales/\">Mentions légales</a></li></ul></div>\n"
@@ -144,7 +144,7 @@ def pied(chemin):
         '<script src="/assets/mesure.js?v=2026-12-24b" defer></script>\n'
         "</body>\n</html>\n"
     ) % (
-        NOM, SOUS, WA_GROUPE, ICONES["wa"], ICONES["question"], themes,
+        NOM, SOUS, WA_GROUPE, ICONES["wa"], ICONES["question"], e(utm("https://keur-jang.com/", "pied-bouton", chemin)), ICONES["chapeau"], themes,
         a_ext("https://droitdutravailsenegal.com/", "pied", chemin, "Droit du travail Sénégal"),
         a_ext("https://impotssenegal.com/", "pied", chemin, "Impôts Sénégal, le CGI expliqué"),
         a_ext("https://yoonrh.com/", "pied", chemin, "Yoon RH, logiciel RH"),
